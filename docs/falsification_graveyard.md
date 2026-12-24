@@ -2,7 +2,7 @@
 
 > **Why publish failures instead of cherry-picked winners?** Anyone can mine a 3-month backtest with Sharpe 4.0. Real quantitative engineering is documenting why *hundreds* of textbook, academic, and social-media hypotheses **die** under `2×` dynamic costs, causal release-lag alignment, multiple-testing corrections (`BH-FDR`), and untouched out-of-sample (`VAL`) windows.
 >
-> *Scope notice:* Strictly sanitized summaries of **dead / killed / non-qualifying** families from Kestrel's `338`-row internal log. Zero surviving strategy code, entry thresholds, account IDs, or private paths appear here.
+> Short post-mortems of ideas that failed our internal tests (338 rows logged). Good for seeing which popular setups die once you charge realistic costs.
 
 ## Failure Modes That Killed the Most Popular Ideas
 

@@ -1,47 +1,44 @@
-# Kestrel Open Research — Multi-Agent Quant Engineering & Falsification Stack
+# Kestrel Open Research
 
-Public engineering documentation, AI research tooling, sanitized falsification logs, and zero-leak performance tear-sheet exporters from the Kestrel research framework.
+Notes, tooling, and backtest post-mortems from building a systematic intraday research stack across futures, FX, and crypto.
 
-> **Disclaimer:** Strictly educational quantitative systems engineering and software research. Contains **zero live trading signals, zero investment recommendations, zero proprietary live alpha parameters, zero credentials, and zero capital solicitation.** Most quantitative trading hypotheses fail once realistic spreads, fees, slippage, latency, and out-of-sample testing are applied.
+Most trading ideas look great on a chart and fall apart once you charge realistic spreads, slippage, fees, and a proper out-of-sample test. This repo collects the plumbing I use to test ideas quickly, kill the bad ones early, and stop paying API bills just to watch agents sit idle.
 
-## Repository Map
+*(Research & software notes — not financial advice.)*
 
-| Path | What's Inside |
-|---|---|
-| `docs/multi_agent_prover_workflow.md` | How to pair low-volume frontier reasoning ("Architect/Prover") with rotating `$0` free-model workers, local Python/AST/pytest gates, and real-data GPU compute |
-| `docs/l2_self_discovery_architecture.md` | Blueprint for turning raw Level-2 order-book feeds into statistically validated, non-overfit hypotheses without blind black-box curve fitting |
-| `docs/falsification_graveyard.md` | Sanitized post-mortems of popular retail and academic hypotheses tested and rejected net of realistic stressed costs |
-| `docs/free_quota_pool_catalog.md` | Late-2026 catalog of free/daily-reset LLM developer tiers, privacy guardrails, and retired endpoints to avoid |
-| `docs/execution_and_speed_stack.md` | Fast local search/indexing engines (SQLite FTS5, Tantivy, LanceDB, incremental ingestion) for multi-GB research corpora |
-| `docs/verified_benchmarks.md` | Reality-check comparison of short-window leaderboard hype vs. multi-year out-of-sample drawdowns and Sharpe ratios |
-| `code/free_swarm_prover_template.py` | Standalone reference skeleton: isolated git worktree dispatcher + AST hygiene firewall + immutable `pytest` gatekeeper + model-family rotation |
-| `code/kestrel_corpus_fts.py` | Stdlib SQLite FTS5 indexer & query CLI for fast local full-text search over large Markdown/paper/equation corpora |
-| `code/publish_public_tearsheet.py` | Fail-closed static HTML tear-sheet + salted SHA-256 daily return commitment exporter (blocks secrets, emails, wallets, and sub-minute timestamps) |
-| `code/zarattini_public_baseline_qc.py` | Clean QuantConnect public-paper baseline implementation with conservative fee and slippage models (academic baseline only — zero private alpha) |
-| `data/public_leaderboard_benchmarks.json` | Curated public track-record benchmark directory and anti-blow-up evaluation criteria |
-| `showcase/index.html` | Static visual tear sheet preview (daily aggregates & public benchmark comparisons only — zero code, zero fills, zero entry rules) |
+## What's Inside
 
-## Core Architecture
+- **`code/free_swarm_prover_template.py`** — Isolated git worktree runner pairing a local AST + `pytest` gate with rotating free-tier LLM workers.
+- **`code/kestrel_corpus_fts.py`** — Lightweight stdlib SQLite FTS5 indexer for searching big folders of Markdown notes, papers, and equations locally.
+- **`code/publish_public_tearsheet.py`** — Generates a static HTML tear sheet and hashed daily return commitment from aggregate results.
+- **`code/zarattini_public_baseline_qc.py`** — Clean QuantConnect baseline of the published intraday momentum paper with conservative fees and slippage.
+- **`docs/falsification_graveyard.md`** — Post-mortems of ideas that failed net of 2× stressed costs and placebo checks (out of 338 logged tests).
+- **`docs/multi_agent_prover_workflow.md`** — How the split between planning models, free worker pools, and deterministic Python gates keeps token spend low.
+- **`docs/l2_self_discovery_architecture.md`** — Design notes for turning Level-2 order-book feeds into testable hypotheses without overfitting.
+- **`docs/free_quota_pool_catalog.md`** — Working notes on late-2026 free LLM developer tiers and which endpoints broke or retired.
+- **`docs/execution_and_speed_stack.md`** — Local indexing and search benchmarks (SQLite FTS5, Tantivy, LanceDB) for large research directories.
+- **`docs/verified_benchmarks.md`** — Comparing short leaderboard curves against multi-year out-of-sample Sharpe and drawdown.
+- **`data/public_leaderboard_benchmarks.json`** & **`showcase/index.html`** — Reference benchmarks and static tear-sheet preview.
+
+## How the Loop Works
 
 ```mermaid
 flowchart LR
-    A["Architect / Prover (Frontier Model)"] --> B["Immutable Pytest Spec + Date-Seal Firewall"]
-    B --> C["Rotating Free-Model Workers ($0 OpenAI-Compatible Pool)"]
-    C --> D["Local Python Watchdog (AST + Seal + Pytest, $0 Polling)"]
-    D -->|Fail: traceback| C
-    D -->|Pass| E["Real-Data GPU Sweeps (No Synthetic Fallback)"]
-    E --> F["2x Costs + Placebo + DSR/PBO + Replay Parity"]
-    F --> G["Forward Shadow Paper Ledger (Deterministic Risk Limits)"]
-    G --> H["Zero-Leak Public Aggregate Tear Sheet"]
+    A["Spec & Rules"] --> B["Pytest + Date-Seal Gate"]
+    B --> C["Worker Pool (Free Tiers)"]
+    C --> D["Local Check (AST + Tests)"]
+    D -->|Fail| C
+    D -->|Pass| E["Real-Data Backtest / GPU"]
+    E --> F["2x Costs + Placebo + DSR/PBO"]
+    F --> G["Paper Shadow Ledger"]
 ```
 
-## Non-Negotiable Engineering Rules
+## Ground Rules
 
-1. **LLMs never submit live orders or override risk limits.** Sizing, drawdown halts, holiday flat windows, and execution permissions remain 100% deterministic code.
-2. **Real data only (`allow_synthetic_fallback = false`).** If a real dataset isn't bound, GPU compute pauses instead of burning compute units on dummy simulations.
-3. **Strict bitemporal seals.** Development, validation, and vault windows are physically separated before parameter sweeps begin.
-4. **Cost-first falsification.** Every idea is tested against stressed 2x spreads/fees/slippage, placebo permutations, and multiple-testing adjustments (DSR/PBO).
-5. **Privacy on third-party free tiers.** Only public papers, schemas, and generic boilerplate ever touch external free-model routers — never API keys, account IDs, or private strategies.
+- **Deterministic risk, never LLM orders.** Position limits, stops, halts, and holiday closes live in plain code.
+- **No synthetic fallbacks.** If real market data isn't wired up, the job stops instead of running fake simulations.
+- **Split discipline.** Development and holdout windows stay separated before sweeps start.
+- **Costs first.** Every backtest gets hit with 2× realistic spread/fee/slippage stress plus a shift placebo before anything moves forward.
 
 ## License
 

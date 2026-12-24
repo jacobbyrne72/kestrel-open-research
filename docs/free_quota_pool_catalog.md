@@ -1,6 +1,6 @@
 # Free AI Quota Pool Catalog (Late-December 2026 Baseline)
 
-> **Public-safe reference guide only — contains zero API keys, zero personal data, and zero billing identifiers.** Free-tier caps, model slugs, and retirement dates shift weekly; always probe `GET /v1/models` and filter strictly for explicit free routes before running automated loops.
+> Free-tier caps, model slugs, and retirement dates change every week — probe `GET /v1/models` and check for explicit free routes before wiring automated loops.
 
 ## Safety Rules Before Pooling Any Endpoint
 1. **Quarantine paid / card-attached keys** out of automated free pools (keep pure PAYG lab keys and any key with a card attached for verification strictly separated).
