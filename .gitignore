@@ -1,0 +1,11 @@
+.env
+.env.*
+*.key
+*.pem
+*.parquet
+*.duckdb
+*.sqlite
+*.jsonl
+__pycache__/
+
+*.pyc

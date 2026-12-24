@@ -1,0 +1,121 @@
+{
+  "schema_version": "kestrel.public_leaderboard_benchmarks.v2",
+  "captured_utc": "2026-12-23T18:44:00Z",
+  "purpose": "Verified track-record & benchmark sites ranked strictly by institutional legitimacy and non-blow-up survival (closed-code track records welcome as leads). Never claim Kestrel beats any system without matched cost-aware, out-of-sample, forward-shadow evidence.",
+  "anti_blowup_screening_rules": [
+    "Require >= 24 months live/broker-verified history (prefer >= 36 months spanning multiple vol regimes).",
+    "Reject martingale/grid/averaging-down/unbounded-tail profiles: require hard stop-loss or max-DD < 20%, Calmar > 1.0, Profit Factor > 1.3 net of costs, no single-month > 40% of total PnL, and low deposit/withdrawal skew.",
+    "Distinguish audited/broker-verified live equity curves from simulator competitions and survivorship-biased prop-firm payout leaderboards."
+  ],
+  "benchmarks": [
+    {
+      "id": "barclayhedge_cta",
+      "legitimacy_tier": "TIER_1_INSTITUTIONAL_CTA",
+      "name": "BarclayHedge CTA / Managed Futures Benchmarks",
+      "url": "https://www.barclayhedge.com/solutions/assets-under-management/cta-assets-under-management/",
+      "asset_class": "Listed futures / systematic CTA / global macro",
+      "verification_type": "Self-reported composite indices & regulated fund disclosures (cross-check NFA BASIC)",
+      "key_metrics_to_compare": ["annualized net return", "max DD", "Sharpe", "Calmar", "recovery time", "AUM capacity"],
+      "caveat": "Indices contain reporting/survivorship bias; compare real systematic CTA Sharpe (~0.6-1.2 long-run net) rather than social-media curves."
+    },
+    {
+      "id": "darwinex_darwinia",
+      "legitimacy_tier": "TIER_1_RISK_NORMALIZED_LIVE",
+      "name": "Darwinex / DARWINIA Live Track Records",
+      "url": "https://www.darwinex.com/darwinia",
+      "asset_class": "FX, indices, commodities, equities (broker-executed)",
+      "verification_type": "Broker-executed & VaR-normalized (target 6.5% monthly VaR — prevents hiding leverage/blow-ups)",
+      "key_metrics_to_compare": ["D-Score", "risk-adjusted return", "max DD", "VaR normalization", "capacity", "duration >= 24m", "consistency & loss-aversion attributes"],
+      "caveat": "Best retail-accessible anti-blow-up benchmark because Darwinex audits broker fills and scores risk discipline, not raw lottery returns."
+    },
+    {
+      "id": "collective2_verified",
+      "legitimacy_tier": "TIER_2_BROKER_VERIFIED",
+      "name": "Collective2 (Filter Strictly: Broker-Verified / Toss-AutoTraded Only)",
+      "url": "https://collective2.com/",
+      "asset_class": "Futures, equities, options, FX",
+      "verification_type": "Sub-set with live broker-verified AutoTrade fills (filter out sim-only & high-DD curves)",
+      "key_metrics_to_compare": ["C2 Score", "live-vs-sim fill slip", "max DD < 20%", "age >= 24m", "worst month", "leverage ratio"],
+      "caveat": "Must filter OUT martingale/grid/unverified sim curves; track-record survivorship still exists."
+    },
+    {
+      "id": "hyperliquid_vaults",
+      "legitimacy_tier": "TIER_2_ONCHAIN_VERIFIED",
+      "name": "Hyperliquid Vaults & HLP (Public On-Chain Ledger)",
+      "url": "https://app.hyperliquid.xyz/vaults",
+      "asset_class": "On-chain perpetuals & spot CLOB",
+      "verification_type": "100% immutable on-chain fills, equity curve, and lockup rules (zero fake screenshots)",
+      "key_metrics_to_compare": ["net APR after vault fee/funding", "max DD", "Sharpe", "TVL capacity", "inventory/tail-loss spikes during cascades"],
+      "caveat": "HLP carries structural liquidation-absorption tail risk; verify peak-to-trough drawdowns during extreme vol spikes before comparing."
+    },
+    {
+      "id": "myfxbook_verified",
+      "legitimacy_tier": "TIER_3_FILTER_STRICTLY_FOR_BLOWUPS",
+      "name": "Myfxbook Systems (Filter: Track Record + Trading Privileges Verified + Real Account)",
+      "url": "https://www.myfxbook.com/systems",
+      "asset_class": "Spot FX, CFDs, metals, indices",
+      "verification_type": "MT4/MT5/cTrader investor-read verification (ONLY accept both Track Record & Trading Privileges green checks)",
+      "key_metrics_to_compare": ["Real account only", "abs gain vs max DD", "equity curve vs balance curve gap (floating DD trap!)", "avg holding time & win/loss ratio (flag 95% win-rate grid/martingale)", "age >= 24m"],
+      "caveat": "Heavily polluted by grid/martingale accounts that double up until blowing up; reject any curve where balance climbs smoothly while equity dips sharply."
+    },
+    {
+      "id": "signalstart_verified",
+      "legitimacy_tier": "TIER_3_FILTER_STRICTLY_FOR_BLOWUPS",
+      "name": "SignalStart (Myfxbook-Linked Live Signal Marketplace)",
+      "url": "https://www.signalstart.com/",
+      "asset_class": "Spot FX, metals, indices",
+      "verification_type": "Myfxbook-linked broker-read history",
+      "key_metrics_to_compare": ["same strict anti-martingale filters as Myfxbook", "max equity DD", "slippage impact on copy-followers", "age >= 24m"],
+      "caveat": "Treat closed-code top performers strictly as structural/risk-profile leads; copy-trading slippage often erases tight scalpers."
+    },
+    {
+      "id": "prop_firm_leaderboards",
+      "legitimacy_tier": "TIER_4_MARKETING_LEADS_ONLY",
+      "name": "Prop-Firm Payout / Challenge Leaderboards (FTMO, FundedNext, etc.)",
+      "url": "https://ftmo.com/en/leaderboard/",
+      "asset_class": "FX, indices, metals, futures prop accounts",
+      "verification_type": "Platform-published top-payout snapshots (NO failed-account denominator!)",
+      "key_metrics_to_compare": ["consistent payout frequency across months", "win-rate/payoff realism", "instrument mix"],
+      "caveat": "SEVERE survivorship bias — never shows the thousands of blown accounts taking 3-5% risk coin-flips. Use strictly to check what instruments/sessions pass firm rules, NOT as realistic expected Sharpe."
+    },
+    {
+      "id": "worldquant_brain",
+      "legitimacy_tier": "BENCHMARK_SIM_COMPETITION",
+      "name": "WorldQuant BRAIN Leaderboard",
+      "url": "https://www.worldquant.com/brain/leaderboard/",
+      "asset_class": "US/global daily equities (simulation alphas)",
+      "key_metrics_to_compare": ["IS/OS Sharpe", "turnover", "fitness", "max pairwise correlation < 0.7", "sub-universe test"],
+      "caveat": "Closed consultant/competition simulator; not direct FX/futures prop execution."
+    },
+    {
+      "id": "numerai_models",
+      "legitimacy_tier": "BENCHMARK_SIM_COMPETITION",
+      "name": "Numerai Models Leaderboard",
+      "url": "https://numer.ai/leaderboard/models",
+      "asset_class": "Market-neutral global equity meta-model (obfuscated features)",
+      "key_metrics_to_compare": ["CORR", "MMC (meta-model contribution / orthogonality)", "FNC", "rolling OOS stability", "stake-weighted drawdown"],
+      "caveat": "Obfuscated daily/weekly equity predictions; compare orthogonality & OOS decay discipline, not raw leverage."
+    },
+    {
+      "id": "quantconnect_lean",
+      "legitimacy_tier": "BENCHMARK_ENGINE_PARITY",
+      "name": "QuantConnect (LEAN Cloud Lab & Leaderboards)",
+      "url": "https://www.quantconnect.com/lab",
+      "asset_class": "Equities, options, futures, FX, crypto (open-source LEAN engine)",
+      "key_metrics_to_compare": ["net Sharpe after LEAN slippage/fee models", "PSR/DSR", "capacity", "turnover", "live-vs-backtest parity"],
+      "caveat": "Public/community leaderboard Sharpes can carry selection bias & optimistic fills; cross-check independently at 2x Kestrel costs."
+    },
+    {
+      "id": "fx_replay",
+      "legitimacy_tier": "TOOL_VISUAL_REPLAY_TRIAL",
+      "name": "FX Replay (5-Day Trial)",
+      "url": "https://app.fxreplay.com/en-US/auth/testing/dashboard",
+      "asset_class": "FX, futures, crypto visual manual replay",
+      "trial_started_utc": "2026-12-23",
+      "estimated_cancel_by_utc": "2026-12-28",
+      "calendar_reminder_utc": "2026-12-27T16:00:00Z",
+      "optional_third_party_mcp": "https://mcp.amboro.app/mcp",
+      "security_note": "Never pass .env, API keys, or broker credentials to third-party hosted MCP servers. Use strictly for visual sanity checks, not multi-year statistical validation."
+    }
+  ]
+}

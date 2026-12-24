@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kestrel Open Research — Visual Tear Sheet (Zero-Leak)</title>
+<style>
+  body{font-family:system-ui,-apple-system,sans-serif;background:#0d1117;color:#e6edf3;max-width:1000px;margin:2rem auto;padding:0 1.25rem;line-height:1.55}
+  h1,h2{color:#f0f6fc;margin-bottom:.3rem} .muted{color:#8b949e;font-size:.9rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1.25rem 0 2rem}
+  .card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:1rem}
+  .card h3{margin:0 0 .4rem;font-size:1rem;color:#f0f6fc} .kpi{font-size:1.35rem;font-weight:700;color:#58a6ff;margin:.3rem 0}
+  table{width:100%;border-collapse:collapse;margin:.8rem 0 2rem;font-size:.88rem}
+  th,td{border:1px solid #30363d;padding:.55rem .65rem;text-align:left}
+  th{background:#161b22} .badge{background:#1f6feb33;border:1px solid #1f6feb;padding:2px 8px;border-radius:12px;font-size:.76rem}
+  .warn{background:#9e6a0322;border:1px solid #9e6a03;border-radius:8px;padding:.75rem 1rem;margin:1rem 0;font-size:.88rem}
+  code{background:#161b22;padding:2px 5px;border-radius:4px}
+  svg{width:100%;background:#161b22;border:1px solid #30363d;border-radius:10px;margin:.75rem 0 1.5rem}
+</style>
+</head>
+<body>
+<h1>Kestrel Research — Zero-Leak Visual Performance Summary</h1>
+<p class="muted">Generated 2026-12-24 &middot; Live capital sleeves: <strong>0</strong> &middot; Public aggregate summaries only &middot; Zero entry rules, parameters, fills, or source code exposed.</p>
+<div class="warn"><strong>Honest Research Notice:</strong> Historical development metrics (2015&ndash;2021 DEV) are separated from forward paper shadow sessions. Not financial advice, not trade signals, and not an offer or solicitation.</div>
+
+<h2>Active Research Families (High-Level Summary Only)</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Sleeve-A &middot; US Equity Index Intraday Momentum</h3>
+    <div class="kpi">SR +0.32 &middot; MDD -24.6%</div>
+    <p class="muted"><strong>Idea:</strong> Captures intraday directional continuation across liquid US equity-index futures after institutional opening/late-session flow regimes. Evaluated net of stressed 2x micro execution costs (2015&ndash;2021 DEV). Currently in forward paper shadow.</p>
+  </div>
+  <div class="card">
+    <h3>Sleeve-B &middot; Cross-Venue FX Intraday Portfolio</h3>
+    <div class="kpi">SR +0.08 to +0.52</div>
+    <p class="muted"><strong>Idea:</strong> Diversifies session-driven FX moves across multiple currency pairs. Stress-tested across retail vs institutional markup regimes; calm-day correlation to Sleeve-A is low (+0.08 to +0.10), though crisis tails cluster (+0.37 in Mar 2020).</p>
+  </div>
+  <div class="card">
+    <h3>Sleeve-C &middot; Cross-Venue Carry &amp; Basis Shadows</h3>
+    <div class="kpi">Forward Shadow Only</div>
+    <p class="muted"><strong>Idea:</strong> Monitors spot-vs-perpetual and cross-venue funding/basis dislocations with live BBO spread, margin-ratio, and liquidation buffers tracked forward. No pre-2022 overlap exists for legacy TradFi DEV; evaluated purely in shadow.</p>
+  </div>
+</div>
+
+<h2>Sharpe Reality Check: DEV Sleeves vs. Public 5Y OOS Benchmarks</h2>
+<svg viewBox="0 0 760 230" role="img" aria-label="Sharpe ratio comparison chart">
+  <line x1="340" y1="10" x2="340" y2="214" stroke="#6e7681" stroke-dasharray="4 3"/>
+  <text x="334" y="12" fill="#8b949e" font-size="10">0.0</text>
+  <text x="10" y="36" fill="#e6edf3" font-size="12">Sleeve-B (Inst. FX Profile — Dev)</text><rect x="340.0" y="22" width="135.2" height="18" rx="3" fill="#3fb950"/><text x="483.2" y="36" fill="#c9d1d9" font-size="11">+0.52 (0mkup 2x Cost)</text><text x="10" y="68" fill="#e6edf3" font-size="12">Sleeve-B (Swing FX Profile — Dev)</text><rect x="340.0" y="54" width="91.0" height="18" rx="3" fill="#58a6ff"/><text x="439.0" y="68" fill="#c9d1d9" font-size="11">+0.35 (Swing 2x Cost)</text><text x="10" y="100" fill="#e6edf3" font-size="12">Sleeve-A (US Index Intraday Mom. — Dev)</text><rect x="340.0" y="86" width="83.2" height="18" rx="3" fill="#58a6ff"/><text x="431.2" y="100" fill="#c9d1d9" font-size="11">+0.32 (2015-2021 DEV, 2x Cost)</text><text x="10" y="132" fill="#e6edf3" font-size="12">QC #246 SVXY/UVXY (True 5Y OOS)</text><rect x="340.0" y="118" width="135.2" height="18" rx="3" fill="#8b949e"/><text x="483.2" y="132" fill="#c9d1d9" font-size="11">+0.52 (22.4% DD, unstated slip.)</text><text x="10" y="164" fill="#e6edf3" font-size="12">QC #41 Liquidity Stocks (True 5Y OOS)</text><rect x="288.0" y="150" width="52.0" height="18" rx="3" fill="#f85149"/><text x="348.0" y="164" fill="#c9d1d9" font-size="11">-0.20 (57.3% DD)</text><text x="10" y="196" fill="#e6edf3" font-size="12">QC #381 ETF Mean Rev (True 5Y OOS)</text><rect x="259.4" y="182" width="80.6" height="18" rx="3" fill="#f85149"/><text x="348.0" y="196" fill="#c9d1d9" font-size="11">-0.31 (47.5% DD)</text>
+</svg>
+
+<h2>Forward Shadow Daily Commitments (Salted SHA-256)</h2>
+<table>
+<thead><tr><th>Date</th><th>Sleeve</th><th>Stage</th><th>Net Daily %</th><th>Ledger Hash</th></tr></thead>
+<tbody><tr><td>2026-12-23</td><td>Sleeve-A (US Equity Index Intraday Momentum)</td><td><span class='badge'>FORWARD_PAPER_SHADOW</span></td><td>-0.0815%</td><td><code>ee86dc717a4647b4...</code></td></tr></tbody>
+</table>
+
+<h2>Verified Public QuantConnect Benchmark Audit (Unstated Slippage)</h2>
+<table>
+<thead><tr><th>ID</th><th>Strategy</th><th>5Y CAGR</th><th>5Y Sharpe</th><th>5Y Max DD</th><th>Window Note</th></tr></thead>
+<tbody>
+  <tr><td>#41</td><td>Liquidity Effect In Stocks</td><td>-1.71%</td><td>-0.20</td><td>57.3%</td><td>True 5Y OOS (2016)</td></tr>
+  <tr><td>#381</td><td>ETF Mean Reversion</td><td>-2.26%</td><td>-0.31</td><td>47.5%</td><td>True 5Y OOS (2019)</td></tr>
+  <tr><td>#246</td><td>SVXY/UVXY Switching</td><td>15.47%</td><td>0.52</td><td>22.4%</td><td>True 5Y OOS (2018)</td></tr>
+  <tr><td>#72</td><td>Monthly Macro Factor Rotation</td><td>21.06%</td><td>0.60</td><td>45.8%</td><td>IS pre-Sep 2024</td></tr>
+  <tr><td>#716</td><td>SMC Fibonacci</td><td>29.22%</td><td>1.11</td><td>31.8%</td><td>IS pre-Aug 2026</td></tr>
+  <tr><td>#610</td><td>XAUUSD Squeeze ($0 fees)</td><td>91.31%</td><td>1.68</td><td>42.3%</td><td>IS pre-Jun 2026</td></tr>
+</tbody>
+</table>
+<p class="muted">Individual entry formulas, lookback windows, thresholds, sub-minute timestamps, wallet addresses, and credentials are intentionally excluded from this public summary.</p>
+</body>
+</html>
