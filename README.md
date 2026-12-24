@@ -6,6 +6,8 @@ Most trading ideas look great on a chart and fall apart once you charge realisti
 
 *(Research & software notes — not financial advice.)*
 
+**Community:** Join the [Trench Quants Discord](https://discord.gg/2thJwDnR5E) to follow the build logs, killed-strategy write-ups, and quant tooling discussion.
+
 ## What's Inside
 
 - **`code/free_swarm_prover_template.py`** — Isolated git worktree runner pairing a local AST + `pytest` gate with rotating free-tier LLM workers.
